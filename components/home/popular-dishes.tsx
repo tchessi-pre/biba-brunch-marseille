@@ -3,9 +3,10 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { cn } from "@/lib/utils"
+import { SectionHeader } from "@/components/section-header"
 
 const dishes = [
   {
@@ -41,20 +42,15 @@ export function PopularDishes() {
     <section ref={sectionRef} className="py-20 lg:py-32 bg-secondary/50 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className={cn(
-          "text-center max-w-2xl mx-auto transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">
-            Nos spécialités
-          </span>
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Les plats les plus populaires
-          </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            Découvrez nos créations signatures, préparées avec passion chaque jour.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Nos spécialités"
+          eyebrowIcon={<Sparkles className="h-4 w-4" />}
+          title="Les plats les plus populaires"
+          description="Découvrez nos créations signatures, préparées avec passion chaque jour."
+          showGlow
+          showDivider
+          isVisible={isVisible}
+        />
 
         {/* Dishes Grid */}
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

@@ -3,6 +3,7 @@
 import { Star, Quote } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { cn } from "@/lib/utils"
+import { SectionHeader } from "@/components/section-header"
 
 const reviews = [
   {
@@ -32,17 +33,15 @@ export function ReviewsSection() {
     <section ref={sectionRef} className="py-20 lg:py-32 bg-primary/5 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className={cn(
-          "text-center max-w-2xl mx-auto mb-16 transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">
-            Témoignages
-          </span>
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Ce que nos clients disent
-          </h2>
-          <div className="mt-4 flex items-center justify-center gap-2">
+        <SectionHeader
+          eyebrow="Témoignages"
+          title="Ce que nos clients disent"
+          showGlow
+          showDivider
+          isVisible={isVisible}
+          className="mb-16"
+        >
+          <div className="mt-6 flex items-center justify-center gap-2">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-primary text-primary" />
@@ -50,7 +49,7 @@ export function ReviewsSection() {
             </div>
             <span className="text-muted-foreground">4.9/5 sur Google</span>
           </div>
-        </div>
+        </SectionHeader>
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

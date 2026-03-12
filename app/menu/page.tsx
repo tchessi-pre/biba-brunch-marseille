@@ -101,7 +101,7 @@ export default function MenuPage() {
                   key={item.name}
                   className="group bg-card rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row"
                 >
-                  <div className="relative w-full sm:w-48 h-48 sm:h-auto flex-shrink-0">
+                  <div className="relative w-full sm:w-48 h-48 sm:h-auto shrink-0">
                     <Image
                       src={item.image}
                       alt={item.name}

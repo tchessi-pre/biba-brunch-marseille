@@ -1,30 +1,28 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MapPin, Navigation } from "lucide-react"
+import { SectionHeader } from "@/components/section-header"
 
 export function MapSection() {
   return (
     <section className="py-20 lg:py-32 bg-secondary/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">
-            Localisation
-          </span>
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Où nous trouver
-          </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            À deux pas du Vieux-Port de Marseille
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Localisation"
+          title="Où nous trouver"
+          description="À deux pas du Vieux-Port de Marseille"
+          showGlow
+          showDivider
+          className="mb-12"
+        />
 
         {/* Map and Info */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Address Card */}
           <div className="lg:col-span-1 bg-card rounded-3xl p-8 shadow-lg flex flex-col justify-center">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
                 <MapPin className="h-6 w-6 text-primary" />
               </div>
               <div>

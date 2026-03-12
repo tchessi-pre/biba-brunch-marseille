@@ -53,7 +53,7 @@ export default function GalleryPage() {
       />
 
       {/* Filter Tabs */}
-      <section className="py-8 bg-background border-b border-border sticky top-20 z-40">
+      <section className="py-8 bg-background border-b border-border sticky top-14 z-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-4">
             {categories.map((category) => (
@@ -99,7 +99,7 @@ export default function GalleryPage() {
                   }
                 />
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-linear-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <p className="text-white text-sm font-medium">{image.alt}</p>
                 </div>
               </button>
@@ -143,7 +143,7 @@ export default function GalleryPage() {
             <X className="h-6 w-6 text-white" />
             <span className="sr-only">Fermer</span>
           </button>
-          <div className="relative max-w-5xl w-full aspect-[4/3]">
+          <div className="relative max-w-5xl w-full aspect-4/3">
             <Image
               src={selectedImage}
               alt="Image agrandie"

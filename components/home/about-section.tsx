@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { cn } from "@/lib/utils"
+import { SectionHeader } from "@/components/section-header"
 
 export function AboutSection() {
   const { ref: sectionRef, isVisible } = useScrollAnimation<HTMLElement>()
@@ -19,7 +20,7 @@ export function AboutSection() {
             "relative transition-all duration-1000",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"
           )}>
-            <div className="aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl group">
+            <div className="aspect-4/5 relative rounded-3xl overflow-hidden shadow-2xl group">
               <Image
                 src="/images/restaurant-interior.jpg"
                 alt="Intérieur chaleureux du restaurant Biba Brunch"
@@ -44,13 +45,13 @@ export function AboutSection() {
             "transition-all duration-1000 delay-200",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"
           )}>
-            <span className="text-primary font-medium text-sm uppercase tracking-wider">
-              Bienvenue chez nous
-            </span>
-            
-            <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-              Un brunch fait maison, avec amour
-            </h2>
+            <SectionHeader
+              eyebrow="Bienvenue chez nous"
+              title="Un brunch fait maison, avec amour"
+              align="left"
+              constrained={false}
+              className="mx-0"
+            />
             
             <p className="mt-6 text-muted-foreground leading-relaxed text-lg">
               Chez Biba Brunch, nous vous proposons une expérience culinaire unique 

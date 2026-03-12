@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Instagram } from "lucide-react"
+import { SectionHeader } from "@/components/section-header"
 
 const instagramImages = [
   { src: "/images/pancakes.jpg", alt: "Pancakes aux fruits frais" },
@@ -15,18 +16,15 @@ export function InstagramSection() {
     <section className="py-20 lg:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider flex items-center justify-center gap-2">
-            <Instagram className="h-4 w-4" />
-            @bibabrunch
-          </span>
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Suivez-nous sur Instagram
-          </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            Partagez vos moments gourmands avec #BibaBrunch
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="@bibabrunch"
+          eyebrowIcon={<Instagram className="h-4 w-4" />}
+          title="Suivez-nous sur Instagram"
+          description="Partagez vos moments gourmands avec #BibaBrunch"
+          showGlow
+          showDivider
+          className="mb-12"
+        />
 
         {/* Instagram Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">

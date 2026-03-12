@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { ReactNode } from "react"
@@ -30,16 +30,41 @@ export function PageHero({
 }: PageHeroProps) {
   const [isLoaded, setIsLoaded] = useState(false)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const rafRef = useRef<number | null>(null)
+  const pendingMousePositionRef = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
-    setIsLoaded(true)
+    const id = requestAnimationFrame(() => setIsLoaded(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setPrefersReducedMotion(mediaQuery.matches)
+    update()
+    mediaQuery.addEventListener("change", update)
+    return () => mediaQuery.removeEventListener("change", update)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
   }, [])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return
     const rect = e.currentTarget.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width - 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5
-    setMousePosition({ x, y })
+    pendingMousePositionRef.current = { x, y }
+
+    if (rafRef.current) return
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null
+      setMousePosition(pendingMousePositionRef.current)
+    })
   }
 
   const heightClasses = {
@@ -51,7 +76,7 @@ export function PageHero({
   const overlayClasses = {
     light: "bg-background/60 backdrop-blur-sm",
     dark: "bg-foreground/50",
-    gradient: "bg-gradient-to-b from-foreground/40 via-foreground/30 to-foreground/60",
+    gradient: "bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/60",
   }
 
   return (
@@ -71,27 +96,27 @@ export function PageHero({
               alt={imageAlt}
               fill
               className={cn(
-                "object-cover transition-all duration-1000",
-                isLoaded ? "scale-100 opacity-100" : "scale-110 opacity-0"
+                "object-cover will-change-transform transition-transform duration-1000",
+                isLoaded ? "opacity-100" : "opacity-0"
               )}
               priority
               sizes="100vw"
               style={{
-                transform: `scale(1.05) translate(${mousePosition.x * -10}px, ${mousePosition.y * -10}px)`,
+                transform: `scale(${isLoaded ? 1.05 : 1.15}) translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -10}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -10}px)`,
               }}
             />
             <div className={cn("absolute inset-0", overlayClasses[overlay])} />
           </div>
 
           {/* Animated decorative elements */}
-          <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 z-1 overflow-hidden pointer-events-none">
             <div
               className={cn(
                 "absolute top-1/4 right-1/4 w-72 h-72 bg-primary/20 rounded-full blur-3xl transition-all duration-1000 delay-200",
                 isLoaded ? "opacity-50 scale-100" : "opacity-0 scale-50"
               )}
               style={{
-                transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)`,
+                transform: `translate(${(prefersReducedMotion ? 0 : mousePosition.x) * 30}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * 30}px)`,
               }}
             />
             <div
@@ -100,7 +125,7 @@ export function PageHero({
                 isLoaded ? "opacity-50 scale-100" : "opacity-0 scale-50"
               )}
               style={{
-                transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
+                transform: `translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -20}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -20}px)`,
               }}
             />
           </div>
@@ -154,7 +179,7 @@ export function PageHero({
       ) : (
         <>
           {/* Decorative background for non-image heroes */}
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-primary/5 via-background to-secondary/30">
+          <div className="absolute inset-0 z-0 bg-linear-to-br from-primary/5 via-background to-secondary/30">
             {/* Animated shapes */}
             <div
               className={cn(
@@ -182,21 +207,24 @@ export function PageHero({
             />
 
             {/* Decorative grid pattern */}
-            <div className="absolute inset-0 opacity-[0.03]" style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-              backgroundSize: '40px 40px'
-            }} />
+            <div
+              className="absolute inset-0 text-foreground opacity-[0.03]"
+              style={{
+                backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
+                backgroundSize: "40px 40px",
+              }}
+            />
           </div>
 
           {/* Floating decorative elements */}
-          <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 z-1 overflow-hidden pointer-events-none">
             <div
               className={cn(
                 "absolute top-20 left-[15%] w-3 h-3 bg-primary/40 rounded-full transition-all duration-1000 delay-300",
                 isLoaded ? "opacity-100" : "opacity-0"
               )}
               style={{
-                animation: "float 6s ease-in-out infinite",
+                animation: prefersReducedMotion ? "none" : "float 6s ease-in-out infinite",
               }}
             />
             <div
@@ -205,7 +233,7 @@ export function PageHero({
                 isLoaded ? "opacity-100" : "opacity-0"
               )}
               style={{
-                animation: "float 8s ease-in-out infinite reverse",
+                animation: prefersReducedMotion ? "none" : "float 8s ease-in-out infinite reverse",
               }}
             />
             <div
@@ -214,7 +242,7 @@ export function PageHero({
                 isLoaded ? "opacity-100" : "opacity-0"
               )}
               style={{
-                animation: "float 7s ease-in-out infinite",
+                animation: prefersReducedMotion ? "none" : "float 7s ease-in-out infinite",
               }}
             />
             <div
@@ -223,7 +251,7 @@ export function PageHero({
                 isLoaded ? "opacity-100" : "opacity-0"
               )}
               style={{
-                animation: "float 5s ease-in-out infinite reverse",
+                animation: prefersReducedMotion ? "none" : "float 5s ease-in-out infinite reverse",
               }}
             />
           </div>

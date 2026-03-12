@@ -21,16 +21,28 @@ const hours = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="relative overflow-hidden bg-foreground text-background">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary/20 blur-[80px]" />
+        <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-[90px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-background/15 to-transparent" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="font-serif text-2xl font-bold tracking-tight">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 font-serif text-2xl font-bold tracking-tight"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                B
+              </span>
               Biba Brunch
             </Link>
-            <p className="mt-4 text-primary-foreground/80 text-sm leading-relaxed">
-              Le brunch américain fait maison près du Vieux-Port de Marseille. 
+            <p className="mt-4 text-sm leading-relaxed text-background/75">
+              Le brunch américain fait maison près du Vieux-Port de Marseille.
               Une expérience culinaire chaleureuse et conviviale.
             </p>
             <div className="mt-6 flex items-center gap-4">
@@ -38,10 +50,10 @@ export function Footer() {
                 href="https://instagram.com/bibabrunch"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-background/15 bg-background/5 text-background/80 transition-colors hover:bg-background/10 hover:text-background"
+                aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
-                <span className="sr-only">Instagram</span>
               </a>
             </div>
           </div>
@@ -54,7 +66,7 @@ export function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
+                    className="text-sm text-background/75 transition-colors hover:text-background"
                   >
                     {item.name}
                   </Link>
@@ -72,8 +84,8 @@ export function Footer() {
             <ul className="space-y-2">
               {hours.map((item) => (
                 <li key={item.day} className="flex justify-between text-sm">
-                  <span className="text-primary-foreground/80">{item.day}</span>
-                  <span className={item.hours === "Fermé" ? "text-primary-foreground/60" : ""}>
+                  <span className="text-background/75">{item.day}</span>
+                  <span className={item.hours === "Fermé" ? "text-background/50" : "text-background"}>
                     {item.hours}
                   </span>
                 </li>
@@ -86,18 +98,27 @@ export function Footer() {
             <h3 className="font-serif text-lg font-semibold mb-4">Contact</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <div className="text-sm">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary-foreground">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <a
+                  href="https://maps.google.com/?q=4+Bis+Rue+du+Jeune+Anacharsis+13001+Marseille"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-background/80 transition-colors hover:text-primary-foreground"
+                >
                   <p>4 Bis Rue du Jeune Anacharsis</p>
                   <p>13001 Marseille, France</p>
-                </div>
+                </a>
               </li>
               <li>
                 <a
                   href="tel:+33788202512"
-                  className="flex items-center gap-3 text-sm hover:text-primary-foreground/80 transition-colors"
+                  className="flex items-center gap-3 text-sm text-background/80 transition-colors hover:text-primary-foreground"
                 >
-                  <Phone className="h-5 w-5 flex-shrink-0" />
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary-foreground">
+                    <Phone className="h-5 w-5" />
+                  </span>
                   07 88 20 25 12
                 </a>
               </li>
@@ -105,8 +126,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-primary-foreground/20">
-          <p className="text-center text-sm text-primary-foreground/60">
+        <div className="mt-12 border-t border-background/10 pt-8">
+          <p className="text-center text-sm text-background/55">
             © {new Date().getFullYear()} Biba Brunch Marseille. Tous droits réservés.
           </p>
         </div>

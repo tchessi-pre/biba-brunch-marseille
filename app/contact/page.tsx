@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { MapPin, Phone, Clock, Navigation, Instagram, Mail } from "lucide-react"
+import { MapPin, Phone, Clock, Navigation, Instagram, Mail, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PageHero } from "@/components/page-hero"
 
@@ -42,9 +42,9 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Address Card */}
-            <div className="bg-card rounded-3xl p-8 shadow-lg">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-                <MapPin className="h-7 w-7 text-primary" />
+            <div className="bg-card rounded-3xl p-8 shadow-lg border border-border/60">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 mb-6">
+                <MapPin className="h-7 w-7" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-foreground mb-4">
                 Adresse
@@ -56,7 +56,7 @@ export default function ContactPage() {
               </p>
               <Button
                 asChild
-                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full"
+                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25"
               >
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=4+Bis+Rue+du+Jeune+Anacharsis+13001+Marseille"
@@ -70,9 +70,9 @@ export default function ContactPage() {
             </div>
 
             {/* Phone Card */}
-            <div className="bg-card rounded-3xl p-8 shadow-lg">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-                <Phone className="h-7 w-7 text-primary" />
+            <div className="bg-card rounded-3xl p-8 shadow-lg border border-border/60">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 mb-6">
+                <Phone className="h-7 w-7" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-foreground mb-4">
                 Téléphone
@@ -80,12 +80,15 @@ export default function ContactPage() {
               <p className="text-muted-foreground leading-relaxed mb-2">
                 Appelez-nous pour toute question ou réservation de groupe.
               </p>
-              <p className="text-2xl font-semibold text-foreground mb-6">
+              <a
+                href="tel:+33788202512"
+                className="inline-flex text-2xl font-semibold text-foreground mb-6 transition-colors hover:text-primary"
+              >
                 07 88 20 25 12
-              </p>
+              </a>
               <Button
                 asChild
-                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full"
+                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25"
               >
                 <a href="tel:+33788202512">
                   <Phone className="mr-2 h-4 w-4" />
@@ -95,9 +98,9 @@ export default function ContactPage() {
             </div>
 
             {/* Social Card */}
-            <div className="bg-card rounded-3xl p-8 shadow-lg">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-                <Instagram className="h-7 w-7 text-primary" />
+            <div className="bg-card rounded-3xl p-8 shadow-lg border border-border/60">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 mb-6">
+                <Instagram className="h-7 w-7" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-foreground mb-4">
                 Réseaux sociaux
@@ -107,7 +110,7 @@ export default function ContactPage() {
               </p>
               <Button
                 asChild
-                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full"
+                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground w-full shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25"
               >
                 <a
                   href="https://instagram.com/bibabrunch"
@@ -140,11 +143,10 @@ export default function ContactPage() {
               {hours.map((item, index) => (
                 <div
                   key={item.day}
-                  className={`flex items-center justify-between p-4 rounded-xl transition-colors ${
-                    index === todayIndex
-                      ? "bg-primary/10 border-2 border-primary"
-                      : "bg-muted/50"
-                  }`}
+                  className={`flex items-center justify-between p-4 rounded-xl transition-colors ${index === todayIndex
+                    ? "bg-primary/10 border-2 border-primary"
+                    : "bg-muted/50"
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     {index === todayIndex && (
@@ -220,7 +222,7 @@ export default function ContactPage() {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 px-8"
+              className="group rounded-full border-primary-foreground/50 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:border-primary-foreground/70 px-8"
             >
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=4+Bis+Rue+du+Jeune+Anacharsis+13001+Marseille"
@@ -229,6 +231,7 @@ export default function ContactPage() {
               >
                 <Navigation className="mr-2 h-5 w-5" />
                 Y aller
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-0.5" />
               </a>
             </Button>
           </div>
