@@ -46,7 +46,7 @@ export default function GalleryPage() {
         badgeIcon={<Instagram className="h-4 w-4" />}
         title="Notre Galerie"
         subtitle="Plongez dans l'univers de Biba Brunch à travers nos photos"
-        image="/images/gallery-1.jpg"
+        image="/images/hero-brunch2.jpg"
         imageAlt="Galerie photo Biba Brunch"
         height="medium"
         overlay="gradient"

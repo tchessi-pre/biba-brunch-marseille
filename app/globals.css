@@ -218,6 +218,41 @@
   }
 }
 
+@keyframes hero-orbit {
+  0% {
+    transform: translate3d(14px, 0, 0);
+  }
+  12.5% {
+    transform: translate3d(10px, -10px, 0);
+  }
+  25% {
+    transform: translate3d(0, -14px, 0);
+  }
+  37.5% {
+    transform: translate3d(-10px, -10px, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 0, 0);
+  }
+  62.5% {
+    transform: translate3d(-10px, 10px, 0);
+  }
+  75% {
+    transform: translate3d(0, 14px, 0);
+  }
+  87.5% {
+    transform: translate3d(10px, 10px, 0);
+  }
+  100% {
+    transform: translate3d(14px, 0, 0);
+  }
+}
+
+.animate-hero-orbit {
+  animation: hero-orbit 22s linear infinite;
+  will-change: transform;
+}
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;

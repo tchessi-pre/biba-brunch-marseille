@@ -22,8 +22,8 @@ export function AboutSection() {
           )}>
             <div className="aspect-4/5 relative rounded-3xl overflow-hidden shadow-2xl group">
               <Image
-                src="/images/restaurant-interior.jpg"
-                alt="Intérieur chaleureux du restaurant Biba Brunch"
+                src="/images/teams-babi.jpg"
+                alt="Equipe de Biba Brunch"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"

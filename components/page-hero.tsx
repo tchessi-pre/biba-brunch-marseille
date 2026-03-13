@@ -30,6 +30,7 @@ export function PageHero({
 }: PageHeroProps) {
   const [isLoaded, setIsLoaded] = useState(false)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [objectPosition, setObjectPosition] = useState({ x: 50, y: 50 })
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
   const rafRef = useRef<number | null>(null)
   const pendingMousePositionRef = useRef({ x: 0, y: 0 })
@@ -46,6 +47,20 @@ export function PageHero({
     mediaQuery.addEventListener("change", update)
     return () => mediaQuery.removeEventListener("change", update)
   }, [])
+
+  useEffect(() => {
+    if (prefersReducedMotion) return
+    const pick = () => {
+      const maxDelta = 18
+      const x = 50 + (Math.random() * 2 - 1) * maxDelta
+      const y = 50 + (Math.random() * 2 - 1) * maxDelta
+      setObjectPosition({ x: Math.round(x), y: Math.round(y) })
+    }
+
+    pick()
+    const id = window.setInterval(pick, 7000)
+    return () => window.clearInterval(id)
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     return () => {
@@ -91,20 +106,28 @@ export function PageHero({
       {image ? (
         <>
           <div className="absolute inset-0 z-0">
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              className={cn(
-                "object-cover will-change-transform transition-transform duration-1000",
-                isLoaded ? "opacity-100" : "opacity-0"
-              )}
-              priority
-              sizes="100vw"
-              style={{
-                transform: `scale(${isLoaded ? 1.05 : 1.15}) translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -10}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -10}px)`,
-              }}
-            />
+            <div className={cn("absolute inset-0", prefersReducedMotion ? null : "animate-hero-orbit")}>
+              <div className="absolute inset-0">
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  fill
+                  className={cn(
+                    "object-cover will-change-transform transition-transform duration-1000",
+                    isLoaded ? "opacity-100" : "opacity-0"
+                  )}
+                  priority
+                  sizes="100vw"
+                  style={{
+                    transform: `scale(${isLoaded ? 1.05 : 1.15}) translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -10}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -10}px)`,
+                    objectPosition: `${objectPosition.x}% ${objectPosition.y}%`,
+                    transition: prefersReducedMotion
+                      ? "transform 1000ms"
+                      : "transform 1000ms, object-position 2500ms ease",
+                  }}
+                />
+              </div>
+            </div>
             <div className={cn("absolute inset-0", overlayClasses[overlay])} />
           </div>
 

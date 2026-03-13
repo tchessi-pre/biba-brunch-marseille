@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Image */}
             <div className="relative order-2 lg:order-1">
-              <div className="aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl">
+              <div className="aspect-4/5 relative rounded-3xl overflow-hidden shadow-2xl">
                 <Image
                   src="/images/founders.jpg"
                   alt="Mélanie et Patrice Moraldo, fondateurs de Biba Brunch"

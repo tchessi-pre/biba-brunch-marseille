@@ -3,12 +3,20 @@ import { Instagram } from "lucide-react"
 import { SectionHeader } from "@/components/section-header"
 
 const instagramImages = [
-  { src: "/images/pancakes.jpg", alt: "Pancakes aux fruits frais" },
-  { src: "/images/avocado-toast.jpg", alt: "Avocado Toast" },
-  { src: "/images/restaurant-interior.jpg", alt: "Intérieur du restaurant" },
-  { src: "/images/eggs-benedict.jpg", alt: "Eggs Benedict" },
-  { src: "/images/waffles.jpg", alt: "Gaufres belges" },
-  { src: "/images/terrace.jpg", alt: "Terrasse du restaurant" },
+  {
+    src: "/images/pancakes-cascade.jpg",
+    alt: "Pancakes aux fruits frais",
+    href: "https://www.instagram.com/biba_marseille/p/DVf0HTijGkn/",
+  },
+  { src: "/images/love-toast.jpg", alt: "Toast avec amour", href: "https://www.instagram.com/biba_marseille/p/DVf0HTijGkn/" },
+  {
+    src: "/images/restaurant-interior.jpg",
+    alt: "Intérieur du restaurant",
+    href: "https://www.instagram.com/biba_marseille/p/DVQW10uAN_B/",
+  },
+  { src: "/images/eggs-benedict.jpg", alt: "Eggs Benedict", href: "https://www.instagram.com/biba_marseille/p/DVnh-ByjXq6/" },
+  { src: "/images/gauffre-coeur.jpg", alt: "Gaufres belges", href: "https://www.instagram.com/biba_marseille/" },
+  { src: "/images/together.jpg", alt: "Ensemble", href: "https://www.instagram.com/biba_marseille/p/DVYFLhFCPun/" },
 ]
 
 export function InstagramSection() {
@@ -17,7 +25,7 @@ export function InstagramSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SectionHeader
-          eyebrow="@bibabrunch"
+          eyebrow="biba_marseille"
           eyebrowIcon={<Instagram className="h-4 w-4" />}
           title="Suivez-nous sur Instagram"
           description="Partagez vos moments gourmands avec #BibaBrunch"
@@ -31,7 +39,7 @@ export function InstagramSection() {
           {instagramImages.map((image, index) => (
             <a
               key={index}
-              href="https://instagram.com/bibabrunch"
+              href={image.href}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative aspect-square overflow-hidden rounded-2xl"
