@@ -1,26 +1,13 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { arizonia, gugi, inter, playfair } from '@/lib/fonts'
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
-  console.log('process.env.VERCEL_UR: ', process.env.VERCEL_UR);
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: '--font-sans',
-  display: 'swap',
-});
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
 
 export const metadata: Metadata = {
   title: 'Biba Brunch Marseille | Le meilleur brunch près du Vieux-Port',
@@ -110,7 +97,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${playfair.variable} ${inter.variable} font-sans antialiased`}>
+      <body className={`${playfair.variable} ${inter.variable} ${arizonia.variable} ${gugi.variable} font-sans antialiased`}>
         <Header />
         <main>
           {children}

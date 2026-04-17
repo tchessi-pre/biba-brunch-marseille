@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,6 +11,7 @@ import {
 	Users,
 	BadgeCheck,
 } from 'lucide-react';
+import { arizonia, gugi } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import { useEffect, useState, useRef } from 'react';
 
@@ -65,23 +65,30 @@ export function HeroSection() {
 		>
 			{/* Background Image with Parallax Effect */}
 			<div className='absolute inset-0 z-0'>
-				<Image
-					src='/images/hero-brunch.jpg'
-					alt='Brunch délicieux chez Biba Brunch Marseille'
-					fill
+				<video
+					poster='/images/hero-brunch2.jpg'
+					autoPlay={!prefersReducedMotion}
+					loop={!prefersReducedMotion}
+					muted
+					playsInline
+					preload='metadata'
+					disablePictureInPicture
+					aria-hidden='true'
 					className={cn(
-						'object-cover will-change-transform transition-transform duration-1000',
+						'absolute inset-0 h-full w-full object-cover will-change-transform transition-transform duration-1000',
 						isLoaded ? 'opacity-100' : 'opacity-0'
 					)}
-					priority
-					sizes='100vw'
 					style={{
-						transform: `scale(${isLoaded ? 1.1 : 1.2}) translate(${
-							(prefersReducedMotion ? 0 : mousePosition.x) * -15
-						}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -15}px)`,
+						transform: `scale(${isLoaded ? 1.1 : 1.2}) translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -15
+							}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -15}px)`,
 					}}
-				/>
-				<div className='absolute inset-0 bg-linear-to-b from-foreground/70 via-foreground/40 to-foreground/80' />
+				>
+					<source
+						src='/vecteezy_a-hand-drizzling-chocolate-syrup-over-a-stack-of-fluffy_48096666.mp4'
+						type='video/mp4'
+					/>
+				</video>
+				<div className='absolute inset-0 bg-linear-to-b from-foreground/70 via-foreground/40 to-foreground/40' />
 			</div>
 
 			{/* Animated Background Elements */}
@@ -92,9 +99,8 @@ export function HeroSection() {
 						isLoaded ? 'opacity-60 scale-100' : 'opacity-0 scale-50'
 					)}
 					style={{
-						transform: `translate(${
-							(prefersReducedMotion ? 0 : mousePosition.x) * 50
-						}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * 50}px)`,
+						transform: `translate(${(prefersReducedMotion ? 0 : mousePosition.x) * 50
+							}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * 50}px)`,
 					}}
 				/>
 				<div
@@ -103,9 +109,8 @@ export function HeroSection() {
 						isLoaded ? 'opacity-60 scale-100' : 'opacity-0 scale-50'
 					)}
 					style={{
-						transform: `translate(${
-							(prefersReducedMotion ? 0 : mousePosition.x) * -40
-						}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -40}px)`,
+						transform: `translate(${(prefersReducedMotion ? 0 : mousePosition.x) * -40
+							}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * -40}px)`,
 					}}
 				/>
 				<div
@@ -130,11 +135,9 @@ export function HeroSection() {
 							animation: prefersReducedMotion
 								? 'none'
 								: `float ${5 + i}s ease-in-out infinite`,
-							transform: `translate(${
-								(prefersReducedMotion ? 0 : mousePosition.x) * (20 + i * 10)
-							}px, ${
-								(prefersReducedMotion ? 0 : mousePosition.y) * (20 + i * 10)
-							}px)`,
+							transform: `translate(${(prefersReducedMotion ? 0 : mousePosition.x) * (20 + i * 10)
+								}px, ${(prefersReducedMotion ? 0 : mousePosition.y) * (20 + i * 10)
+								}px)`,
 						}}
 					/>
 				))}
@@ -162,12 +165,15 @@ export function HeroSection() {
 				{/* Main Title */}
 				<h1
 					className={cn(
-						'font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95] tracking-tight text-balance transition-all duration-700 delay-150',
+						'text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95] tracking-tight text-balance transition-all duration-700 delay-150',
 						isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
 					)}
 				>
-					<span className='block'>Le brunch</span>
-					<span className='block mt-2 text-transparent bg-clip-text bg-linear-to-r from-primary-foreground via-primary-foreground/90 to-primary-foreground'>
+					<span className={cn(arizonia.className, 'block font-semibold')}>Biba Brunch</span>
+					<span
+						className=
+							'block mt-2 font-normal text-transparent bg-clip-text bg-linear-to-r from-primary-foreground via-primary-foreground/90 to-primary-foreground'
+					>
 						incontournable
 					</span>
 					<span className='block mt-2'>à Marseille</span>
